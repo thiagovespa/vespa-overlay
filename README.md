@@ -12,6 +12,11 @@ To sync:
 sudo emaint sync -r vespa
 ```
 
+## Packages
+- `media-video/clivcut`: open-source video editor ([clivcut](https://github.com/thiagovespa/clivcut)).
+  `sudo emerge media-video/clivcut` (or `=media-video/clivcut-9999` for the git version).
+  USE flags: `whisper` (local captions), `onnx` (local AI tools), `tts` (AI voice, 9999 only), `vulkan`.
+
 ## TODO: Future releases
 - Prover9 Mace 4 GUI
 - Fork of [PDFMod](https://wiki.gnome.org/Attic/PdfMod#:~:text=PDF%20Mod%20is%20a%20simple,documents%20via%20drag%20and%20drop.)

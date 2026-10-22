@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>thiago@thiagovespa.com.br</email>
+		<name>Thiago Vespa</name>
+	</maintainer>
+	<use>
+		<flag name="onnx">Local AI tools (background removal, voice isolation, music separation) with the official ONNX Runtime binaries</flag>
+		<flag name="tts">AI voice narration (Kokoro) using <pkg>app-accessibility/espeak-ng</pkg> for phonemes</flag>
+		<flag name="vulkan">Vulkan acceleration for automatic captions (whisper.cpp)</flag>
+		<flag name="whisper">Fully local automatic captions and transcript editing with a bundled whisper.cpp</flag>
+	</use>
+	<upstream>
+		<remote-id type="github">thiagovespa/clivcut</remote-id>
+		<bug-tracker>https://github.com/thiagovespa/clivcut/issues</bug-tracker>
+	</upstream>
+</pkgmetadata>
