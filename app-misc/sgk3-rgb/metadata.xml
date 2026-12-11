@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>thiago@thiagovespa.com.br</email>
+		<name>Thiago Vespa</name>
+	</maintainer>
+	<use>
+		<flag name="gui">Graphical interface (sgk3-gui) built with GTK 4 and <pkg>gui-libs/libadwaita</pkg></flag>
+	</use>
+	<upstream>
+		<remote-id type="github">thiagovespa/sgk3-rgb</remote-id>
+		<bug-tracker>https://github.com/thiagovespa/sgk3-rgb/issues</bug-tracker>
+	</upstream>
+</pkgmetadata>
