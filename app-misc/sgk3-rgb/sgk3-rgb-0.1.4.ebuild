@@ -6,7 +6,7 @@ EAPI=8
 DISTUTILS_USE_PEP517=setuptools
 PYTHON_COMPAT=( python3_{12..14} )
 
-inherit desktop distutils-r1 udev xdg
+inherit desktop distutils-r1 systemd udev xdg
 
 DESCRIPTION="Lighting, macros and key remapping for the Sharkoon SKILLER MECH SGK3 keyboard"
 HOMEPAGE="https://github.com/thiagovespa/sgk3-rgb"
@@ -39,6 +39,11 @@ python_install_all() {
 	distutils-r1_python_install_all
 
 	udev_dorules 70-sgk3.rules
+	# Day/night profile switch; enabled per user:
+	#   systemctl --user enable --now sgk3-auto.timer
+	if [[ -d data/systemd ]]; then
+		systemd_douserunit data/systemd/sgk3-auto.service data/systemd/sgk3-auto.timer
+	fi
 
 	if use gui; then
 		domenu data/io.github.thiagovespa.sgk3.desktop
@@ -55,6 +60,10 @@ pkg_postinst() {
 	elog "The udev rule gives the logged-in user access to the keyboard's"
 	elog "configuration interface only. Replug the keyboard, or run:"
 	elog "  udevadm trigger --subsystem-match=hidraw"
+	elog
+	elog "To switch between a day and a night profile automatically, see"
+	elog "/usr/lib/systemd/user/sgk3-auto.service and run:"
+	elog "  systemctl --user enable --now sgk3-auto.timer"
 	elog
 	elog "Close OpenRGB (or any other RGB tool) before using sgk3: commands from"
 	elog "two programs at the same time make the keyboard firmware reset."
